@@ -1,0 +1,15 @@
+---
+import { current } from '../editions.js';
+const destination = '/' + current + '/';
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={'0;url=' + destination} />
+    <title>LearnAut | Learning and Automata</title>
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+  </head>
+  <body><a href={destination}>LearnAut {current}</a></body>
+</html>

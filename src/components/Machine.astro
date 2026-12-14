@@ -1,0 +1,59 @@
+<figure class="machine">
+  <svg viewBox="0 0 480 250" role="img" aria-labelledby="machine-title machine-desc">
+    <title id="machine-title">Finite automaton for words ending in ab</title>
+    <desc id="machine-desc">Start in q0. An a from any state leads to q1. A b from q1 leads to the accepting state q2, and any other b leads to q0.</desc>
+    <defs>
+      <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#fff" d="M0 0 8 4 0 8 2 4Z"/></marker>
+    </defs>
+    <g class="edges" fill="none" stroke="white" stroke-width="2.3" marker-end="url(#tip)">
+      <path d="M7 122H43"/>
+      <path d="M64 90C9 8 151 8 98 89"/>
+      <path d="M118 122H201"/>
+      <path d="M222 90C167 8 309 8 256 89"/>
+      <path d="M270 102Q318 60 368 102"/>
+      <path d="M368 142Q318 184 270 142"/>
+      <path d="M389 159C344 247 135 247 90 159"/>
+    </g>
+    <g class="letters" fill="white" text-anchor="middle">
+      <text x="81" y="26">b</text><text x="160" y="108">a</text><text x="239" y="26">a</text>
+      <text x="319" y="67">b</text><text x="319" y="189">a</text><text x="240" y="211">b</text>
+    </g>
+    {[81,239,400].map((x,i) => <g class:list={['state',{active:i===0}]} transform={'translate('+x+' 122)'}>
+      <circle r="36" stroke-width="2.6"/>
+      {i===2 && <circle r="29" stroke-width="2.2"/>}
+      <text text-anchor="middle" y="8">q<tspan dy="6" font-size="18">{i}</tspan></text>
+    </g>)}
+  </svg>
+  <figcaption>Can you build a word ending in <b>ab</b>?</figcaption>
+  <div class="controls" hidden>
+    <button type="button" data-letter="a" aria-label="Append a">a</button>
+    <button type="button" data-letter="b" aria-label="Append b">b</button>
+    <output aria-live="polite"><span id="word">ε</span><span id="result">Start · q0</span></output>
+    <button type="button" id="reset" disabled aria-label="Reset automaton" title="Reset">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</figure>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-letter]');
+  const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+  const states = document.querySelectorAll('.state');
+  const word = document.querySelector('#word')!;
+  const result = document.querySelector('#result')!;
+  let input = '';
+  let state = 0;
+  function render() {
+    states.forEach((node, i) => node.classList.toggle('active', i === state));
+    word.textContent = input.length > 9 ? '…' + input.slice(-8) : input || 'ε';
+    result.textContent = (state === 2 ? 'Accepted' : input ? 'Not yet' : 'Start') + ' · q' + state;
+    reset.disabled = !input;
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const letter = b.dataset.letter!;
+    state = letter === 'a' ? 1 : state === 1 ? 2 : 0;
+    input += letter;
+    render();
+  }));
+  reset.addEventListener('click', () => { input = ''; state = 0; render(); buttons[0].focus(); });
+  document.querySelector<HTMLElement>('.controls')!.hidden = false;
+</script>
