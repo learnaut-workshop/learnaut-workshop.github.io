@@ -6,7 +6,7 @@ The site uses Astro to generate static HTML. The organization owns the site and 
 
 ## Local development
 
-Use Node.js 24 and npm. Run `npm ci` and `npm run dev` from the repository root. Run `npm run build` followed by `npm run preview` to check the production site. Test navigation on mobile and desktop, including the links to earlier editions. The teaching example in `src/components/Machine.astro` recognizes words ending in ab. Try b, a, b and reset.
+Use Node.js 24 and npm. Run `npm ci` and `npm run dev` from the repository root. Run `npm run build` followed by `npm run preview` to check the production site. Test navigation on mobile and desktop, including the links to earlier editions. The teaching example in `src/components/Machine.astro` recognizes words ending in aba. Try ababa for two overlapping matches at q3, then reset.
 
 ## Publishing
 
