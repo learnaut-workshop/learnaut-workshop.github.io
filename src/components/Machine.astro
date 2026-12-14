@@ -23,8 +23,19 @@
       {i===2 && <circle r="29" stroke-width="2.2"/>}
       <text text-anchor="middle" y="8">q<tspan dy="6" font-size="18">{i}</tspan></text>
     </g>)}
+    <g transform="translate(400 122)" aria-hidden="true">
+      <g class="sparkles" fill="#ffe47d">
+        {[[-31,-41,0.72],[12,-55,1],[49,-19,0.75],[43,33,0.55]].map(([x,y,k]) =>
+          <path transform={'translate('+x+' '+y+') scale('+k+')'} d="M0-13 Q2-2 10 0 Q2 2 0 13 Q-2 2-10 0 Q-2-2 0-13"/>
+        )}
+      </g>
+      <g id="confetti"></g>
+    </g>
   </svg>
-  <figcaption>Can you build a word ending in <b>ab</b>?</figcaption>
+  <figcaption>
+    <span class="challenge">Can you build a word ending in <b>ab</b>?</span>
+    <span class="success">Bravo! Your word ends in <b>ab</b>.</span>
+  </figcaption>
   <div class="controls" hidden>
     <button type="button" data-letter="a" aria-label="Append a">a</button>
     <button type="button" data-letter="b" aria-label="Append b">b</button>
@@ -40,9 +51,41 @@
   const states = document.querySelectorAll('.state');
   const word = document.querySelector('#word')!;
   const result = document.querySelector('#result')!;
+  const machine = document.querySelector('.machine')!;
+  const burst = document.querySelector('#confetti')!;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function celebrate() {
+    const colors = ['#ffe47d', '#ff98bf', '#81ffea', '#ffffff'];
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      piece.setAttribute('width', '5');
+      piece.setAttribute('height', i % 3 ? '10' : '5');
+      piece.setAttribute('rx', i % 3 ? '1' : '3');
+      piece.setAttribute('fill', colors[i % colors.length]);
+      burst.append(piece);
+      const angle = 2 * Math.PI * i / 36;
+      const speed = 90 + Math.random() * 105;
+      const spin = (i % 2 ? 1 : -1) * (300 + Math.random() * 450);
+      const frames = Array.from({length: 21}, (_, frame) => {
+        const t = frame / 20;
+        const radius = 33 + speed * t * (1.7 - .7 * t);
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius - 64 * t + 163 * t * t;
+        return {
+          transform: 'translate('+x+'px,'+y+'px) rotate('+(spin*t)+'deg)',
+          opacity: Math.min(1, (1-t)*3)
+        };
+      });
+      const animation = piece.animate(frames, {duration: 740 + 260 * Math.random()});
+      animation.onfinish = () => piece.remove();
+    }
+  }
   let input = '';
   let state = 0;
   function render() {
+    burst.replaceChildren();
+    machine.classList.toggle('won', state === 2);
+    if (state === 2 && !reducedMotion.matches) celebrate();
     states.forEach((node, i) => node.classList.toggle('active', i === state));
     word.textContent = input.length > 9 ? '…' + input.slice(-8) : input || 'ε';
     result.textContent = (state === 2 ? 'Accepted' : input ? 'Not yet' : 'Start') + ' · q' + state;

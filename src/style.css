@@ -38,6 +38,16 @@ h1{font-size:clamp(54px,5.8vw,76px);white-space:nowrap}
 .active circle{fill:var(--yellow);stroke:var(--yellow)}
 .active circle+circle{stroke:var(--ink)}
 .active text{fill:var(--ink)}
+.machine>svg{overflow:visible}
+#confetti,.sparkles{pointer-events:none}
+.sparkles,.success,.won .challenge{display:none}
+.won .sparkles,.won .success{display:inline}
+.won .active{filter:drop-shadow(0 0 12px #ffe47d99)}
+.won .success{font-weight:700;color:var(--yellow)}
+.won output,.won #result{background:var(--yellow);color:var(--ink);font-weight:700}
+.skyline{position:relative;background:var(--ink)}
+.skyline img{display:block;width:100%;height:clamp(188px,20vw,414px);object-fit:cover;object-position:50% 50%}
+.skyline figcaption{position:absolute;right:0;bottom:0;margin:0;padding:5px 12px;color:white;background:#0e183ac9;font-size:12px;border-radius:6px 0 0}
 figcaption{font-size:17px;font-weight:500;margin-bottom:12px}
 figcaption b{color:var(--yellow);font:italic bold 20px Georgia,serif}
 .controls:not([hidden]){display:flex;align-items:center;gap:8px;max-width:370px;margin:auto}
